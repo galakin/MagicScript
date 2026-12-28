@@ -22,28 +22,28 @@ def get_prices(seller_list, item_tag):
         if len(default_list) == 0:
             raise expt.InternalException("Unable to fetch prices on empty card list")
         for elem in default_list:
-            mean_price += elem["price_cents"] / 100
+            mean_price += elem['price']['cents'] / 100
         mean_price = mean_price / len(default_list)
         tmp_map = {
-            "min_price": default_list[0]["price_cents"] / 100,
-            "max_price": default_list[len(default_list) - 1]["price_cents"] / 100,
+            "min_price": default_list[0]['price']['cents'] / 100,
+            "max_price": default_list[len(default_list) - 1]['price']['cents'] / 100,
             "mean_price": mean_price,
-            "foil_min_price": foil_list[0]["price_cents"] / 100
+            "foil_min_price": foil_list[0]['price']['cents'] / 100
             if len(foil_list) > 0
             else 0,
-            "foil_max_price": foil_list[len(foil_list) - 1]["price_cents"] / 100
+            "foil_max_price": foil_list[len(foil_list) - 1]['price']['cents'] / 100
             if len(foil_list) > 0
             else 0,
-            "signed_min_price": signed_list[0]["price_cents"] / 100
+            "signed_min_price": signed_list[0]['price']['cents'] / 100
             if len(signed_list) > 0
             else 0,
-            "signed_max_price": signed_list[len(signed_list) - 1]["price_cents"] / 100
+            "signed_max_price": signed_list[len(signed_list) - 1]['price']['cents'] / 100
             if len(signed_list) > 0
             else 0,
-            "altered_min_price": altered_list[0]["price_cents"] / 100
+            "altered_min_price": altered_list[0]['price']['cents'] / 100
             if len(altered_list) > 0
             else 0,
-            "altered_max_price": altered_list[len(altered_list) - 1]["price_cents"]
+            "altered_max_price": altered_list[len(altered_list) - 1]['price']['cents']
             / 100
             if len(altered_list) > 0
             else 0,
@@ -54,7 +54,7 @@ def get_prices(seller_list, item_tag):
         mean_price = 0
         if len(foil_list) > 0:
             for elem in foil_list:
-                mean_price += elem["price_cents"] / 100
+                mean_price += elem['price']['cents'] / 100
             mean_price = mean_price / len(foil_list)
         tmp_map["foil_mean_price"] = mean_price
 
@@ -62,7 +62,7 @@ def get_prices(seller_list, item_tag):
         mean_price = 0
         if len(signed_list) > 0:
             for elem in signed_list:
-                mean_price += elem["price_cents"] / 100
+                mean_price += elem['price']['cents'] / 100
             mean_price = mean_price / len(default_list)
         tmp_map["signed_mean_price"] = mean_price
 
@@ -70,7 +70,7 @@ def get_prices(seller_list, item_tag):
         mean_price = 0
         if len(altered_list) > 0:
             for elem in altered_list:
-                mean_price += elem["price_cents"] / 100
+                mean_price += elem['price']['cents'] / 100
             mean_price = mean_price / len(altered_list)
         tmp_map["altered_mean_price"] = mean_price
         return tmp_map
