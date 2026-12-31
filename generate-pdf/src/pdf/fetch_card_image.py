@@ -56,13 +56,19 @@ def fetch_card_image(card_info, card_set=None):
 Remove all temporry file from image directory
 """
 def cleanup():
+    import shutil, glob
     logMsg.loggin_messages(f"clean up image directory...")
-    os.removedirs(gvar.custom_dir + "images/card_tmp/")
-    import glob
-    for f in glob.glob(gvar.custom_dir + "images/*.png"):
-        os.remove(f)
-    logMsg.loggin_messages(f"... directory cleaned up")
+    images_dir = pathlib.Path(gvar.custom_dir) / "images"
+    card_tmp_dir = images_dir / "card_tmp"
 
+    if card_tmp_dir.exists():
+        shutil.rmtree(card_tmp_dir)
+
+    # Rimuove i PNG nella cartella images
+    for f in glob.glob(str(images_dir / "*.png")):
+        os.remove(f)
+
+    logMsg.loggin_messages("... directory cleaned up")
 """
 Check if the directory that will hold the tmp card images exist
 If it doesn't the method will create the images/card_tmp dir
