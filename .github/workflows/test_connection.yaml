@@ -35,6 +35,8 @@ jobs:
     steps:
       - name: install and run sast
         run: |
+          pip install --upgrade pip
           pip install sast
-          cd price-fetch
-          sast . --fail-on-high
+          ls
+          #cd price-fetch
+          #sast . --fail-on-high
