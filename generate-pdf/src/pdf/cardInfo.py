@@ -270,7 +270,7 @@ def generate_info(pdf, card_info):
     )
 
     pdf.image(
-        global_var.custom_dir + "images/card_tmp/" + card_info[0] + "_image.jpg",
+        global_var.custom_dir + "images/card_tmp/" + card_info[0].lower().replace(" ", "_", card_info[0].count(""))+ "_image.jpg",
         x=130,
         y=40,
         w=0,
