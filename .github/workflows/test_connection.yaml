@@ -30,7 +30,7 @@ jobs:
   sast:
     name: SAST checks
     runs-on: ubuntu-latest
-    contianer:
+    container:
       image: python:3.13.2
     steps:
       - name: install and run sast
