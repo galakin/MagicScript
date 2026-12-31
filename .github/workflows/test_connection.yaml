@@ -37,6 +37,8 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install sast
-          ls
+          ls -a
+          pwd
+          whoami
           #cd price-fetch
           #sast . --fail-on-high
