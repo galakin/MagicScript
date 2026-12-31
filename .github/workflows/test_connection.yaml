@@ -5,6 +5,7 @@ on:
     branches:
       - test
       - main
+      - "**"
   pull_request:
     # Sequence of patterns matched against refs/heads
     branches:
@@ -26,3 +27,14 @@ jobs:
           pip install -r requirement.txt
           cd price-fetch
           pytest test/test.py
+  sast:
+    name: SAST checks
+    runs-on: ubuntu-latest
+    contianer:
+      image: python:3.13.2
+    steps:
+      - name: install and run sast
+        run: |
+          pip install sast
+          cd price-fetch
+          sast . --fail-on-high
