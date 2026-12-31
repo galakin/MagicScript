@@ -12,10 +12,10 @@ repos:
     -   id: detect-private-key
 #    -   id: double-quote-string-fixer
     -   id: end-of-file-fixer
--   repo: https://github.com/psf/black
-    rev: 22.10.0
-    hooks:
-    -   id: black
+#-   repo: https://github.com/psf/black
+#    rev: 22.10.0
+#    hooks:
+#    -   id: black
 -   repo: https://github.com/pre-commit/pygrep-hooks
     rev: v1.10.0
     hooks:
