@@ -5,14 +5,13 @@ import sys
 import os
 import pytest
 
-import connection as nwrk
 import dateRender as date
 import exceptions as expt
 import rwCsw as csv
 import connection as con
 import priceCard as price
 import stocks as stocks
-
+#import test_external_api
 
 # def test_date_render():
 # assert date.render_prices_month(None, []) == None
@@ -63,17 +62,17 @@ def test_connection():
         assert con.verify_connection(base_url, headers) == True
 
         with pytest.raises(Exception, match=r".*unable to fetch.*"):
-            con.search_for_card("NO_CARD", database_url, base_url, headers)
+            con.search_for_card("NO_CARD", "NO_EXPANSION", database_url, base_url, headers)
 
-        assert con.search_for_card("Duress", database_url, base_url, headers)
-
-        with pytest.raises(Exception, match=r".*Invalid URL.*"):
-            con.search_for_card("Duress", "no_db", base_url, headers)
+        assert con.search_for_card("Duress", "one", database_url, base_url, headers)
 
         with pytest.raises(Exception, match=r".*Invalid URL.*"):
-            con.search_for_card("Duress", database_url, "no_base_url", headers)
+            con.search_for_card("Duress", "one", "no_db", base_url, headers)
 
-        assert con.search_for_card("Duress", database_url, base_url, {}) == False
+        with pytest.raises(Exception, match=r".*Invalid URL.*"):
+            con.search_for_card("Duress", "one", database_url, "no_base_url", headers)
+
+        assert con.search_for_card("Duress", "one", database_url, base_url, {}) == False
 
 
 """
