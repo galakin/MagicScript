@@ -33,6 +33,8 @@ jobs:
     container:
       image: python:3.13.2
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
       - name: install and run sast
         run: |
           pip install --upgrade pip
