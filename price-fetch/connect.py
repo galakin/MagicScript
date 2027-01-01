@@ -18,12 +18,15 @@ import src.exceptions as expt
 import global_var
 import mysql_connect
 import src.log_msg as logMsg
+import src.check_database as checkdb
 
+
+#hasing config to check if the card csv file changed during the next run
 BUF_SIZE = 65536  # hasing buffer size
 md5 = hashlib.md5()
 sha1 = hashlib.sha1()
 
-base_url = "https://api.cardtrader.com/api/v2"
+base_url = "https://api.cardtrader.com/api/v2" #cardtrader api endpoint
 game = "Magic"
 # category = "Single Cards"
 
@@ -138,7 +141,8 @@ def fetch_card_list():
 def main():
     nwrk.verify_connection(base_url, headers)
     result = preliminary_action()
-    if result:
+    check_db_result = checkdb.check_database_config()
+    if result and check_db_result:
         logMsg.loggin_messages("finished prelim action")
         try:
             import mysql.connector
@@ -174,3 +178,5 @@ def main():
             print("unexpected error")
             print(ex)
             exit()
+    elif not check_db_result:
+        raise Exception("Unable to find database config")

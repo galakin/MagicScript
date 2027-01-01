@@ -9,3 +9,10 @@ general_index = False
 # TODO: fetch name from config
 collection_table_hash = "collection_cards_sha"
 # fetch_rate = None
+
+#database global var
+#database_name = ""
+#database_username = ""
+#database_password = ""
+#database_port = ""
+#database_endpoint = ""
