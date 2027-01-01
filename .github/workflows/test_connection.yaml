@@ -40,4 +40,4 @@ jobs:
           pip install --upgrade pip
           pip install sast
           cd price-fetch
-          sast . --fail-on-high
+          sast . --fail-on high
