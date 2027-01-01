@@ -11,7 +11,7 @@ import src.rwmysql as rwmysql
 import src.exceptions as expt
 
 
-def finds_stocks(selled_cards, blueprint_id, expansion_name):
+def finds_stocks(selled_cards, blueprint_id, expansion_name=None):
 
     if len(selled_cards) == 0:
         raise expt.InternalException(
