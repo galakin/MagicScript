@@ -11,6 +11,7 @@ import rwCsw as csv
 import connection as con
 import priceCard as price
 import stocks as stocks
+import global_var as gvar
 #import test_external_api
 
 # def test_date_render():
@@ -111,11 +112,10 @@ def test_price_card():
 Test if the application return the correct error if invalid input are passed to the module
 that check the card stock
 """
+def test_stocks():
 
+    with pytest.raises(Exception, match=r".*Unable.*fetch seller.*"):
+        stocks.finds_stocks([], None)
 
-# def test_stocks():
-#    with pytest.raises(Exception, match=r".*Unable.*fetch seller.*"):
-#        stocks.finds_stocks([], None)
-#
-#    with pytest.raises(Exception, match=r".*Item tag.*isn't.*correctly.*"):
-#        stocks.finds_stocks(["a", "b"], None)
+    with pytest.raises(Exception, match=r".*Item tag.*isn't.*correctly.*"):
+        stocks.finds_stocks(["a", "b"], None)
