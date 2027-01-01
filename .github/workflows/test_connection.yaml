@@ -28,7 +28,7 @@ jobs:
           cd price-fetch
           pytest test/test.py
   sast:
-    name: SAST checks
+    name: SAST checks price-fetch module
     runs-on: ubuntu-latest
     container:
       image: python:3.13.2
@@ -39,8 +39,5 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install sast
-          ls -a
-          pwd
-          whoami
-          #cd price-fetch
-          #sast . --fail-on-high
+          cd price-fetch
+          sast . --fail-on-high
